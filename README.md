@@ -11,6 +11,8 @@ This project explores the relationship between oral contraceptive use and menstr
 - [Research Question](#research-question)
 - [Working Hypothesis](#working-hypothesis)
 - [Data Sources and Preprocessing](#data-sources-and-preprocessing)
+- [Exploratory Data Analysis](#exploratory-data-analysis)
+- [Sensitivity Analysis](#sensitivity-analysis)
 
 ---
 
@@ -99,3 +101,150 @@ The following preprocessing steps were applied:
 - Identifying approximate and unconfirmed dates.
 - Separating directly reported and assumed bleeding intensity values.
 - Organizing the data into three CSV files for further analysis.
+
+---
+
+## Exploratory Data Analysis
+
+After organizing and preprocessing my personal records, I conducted an exploratory data analysis (EDA) to better understand the relationship between oral contraceptive use and menstrual bleeding patterns.
+
+The dataset covers 16 months, from August 2025 to November 2026, and includes 13 recorded bleeding episodes.
+
+The complete analysis and Python code can be found in the following notebook:
+
+[View Data Visualization and Analysis Notebook](data_visualization.ipynb)
+
+### 1. Descriptive Statistics
+
+Before investigating the relationship between missed pills and bleeding intensity, I calculated descriptive statistics to understand the general characteristics of my dataset.
+
+| Variable | Count | Mean | Std | Min | 25% | Median | 75% | Max |
+|----------|------:|-----:|----:|----:|----:|-------:|----:|----:|
+| Cycle Length (days) | 12 | 36.75 | 15.09 | 20 | 27.75 | 33 | 39.50 | 72 |
+| Period Duration (days) | 11 | 4.73 | 0.65 | 3 | 5 | 5 | 5 | 5 |
+| Missed Pills per Month | 14 | 0.79 | 0.80 | 0 | 0 | 1 | 1 | 2 |
+
+[View Descriptive Statistics](descriptive_statistics.csv)
+
+The average interval between consecutive bleeding episodes was 36.75 days, while the median was 33 days. The difference between these values can be explained by a few unusually long intervals.
+
+The average period duration was approximately 4.73 days. Two episodes with uncertain end dates were excluded from this calculation.
+
+During the 14 months in which I used oral contraceptives, I missed an average of 0.79 pills per month.
+
+### 2. Monthly Missed Pills
+
+![Monthly Missed Pills](figures/missed.png)
+
+Throughout the observation period, I missed a total of 11 contraceptive pills.
+
+- **6 months:** No missed pills.
+- **5 months:** One missed pill.
+- **3 months:** Two missed pills.
+
+June and July 2026 were excluded from this calculation because I did not use oral contraceptives during these months.
+
+### 3. Distribution of Bleeding Intensity
+
+![Bleeding Intensity Distribution](figures/flow.png)
+
+I examined the distribution of bleeding intensity during months in which I used oral contraceptives.
+
+| Bleeding Intensity | Frequency | Percentage |
+|-------------------|----------:|-----------:|
+| None | 2 | 22.22% |
+| Very Light | 1 | 11.11% |
+| Normal | 1 | 11.11% |
+| Heavy | 5 | 55.56% |
+
+Five months with assumed normal bleeding intensity were excluded from the primary analysis to avoid treating estimated values as directly reported observations.
+
+Heavy bleeding was the most frequently reported category among the remaining nine months.
+
+### 4. Menstrual Cycle Length Over Time
+
+![Cycle Length](figures/intervals.png)
+
+The intervals between consecutive bleeding episodes ranged from 20 to 72 days.
+
+- **Shortest interval:** 20 days
+- **Longest interval:** 72 days
+- **Average interval:** 36.75 days
+- **Median interval:** 33 days
+
+The longest interval occurred during a period that included two consecutive months without oral contraceptive use. This observation requires further investigation before drawing any conclusions about the relationship between contraceptive use and bleeding intervals.
+
+### 5. Period Duration Over Time
+
+![Period Duration](figures/duration.png)
+
+Period duration remained relatively consistent throughout the observation period, ranging from 3 to 5 days.
+
+Nine out of the eleven bleeding episodes with confirmed end dates lasted five days.
+
+Compared to the variation in bleeding intervals, period duration showed less variability.
+
+### 6. Missed Pills and Bleeding Intensity
+
+![Missed Pills and Bleeding Intensity](figures/comparison.png)
+
+To explore my working hypothesis, I divided the observations into two groups:
+
+- Months with no missed contraceptive pills.
+- Months with at least one missed contraceptive pill.
+
+I then compared the proportion of months with very light or absent bleeding between these two groups.
+
+| Group | Total Months | Very Light or Absent Bleeding | Percentage |
+|-------|-------------:|------------------------------:|-----------:|
+| No missed pills | 4 | 1 | 25% |
+| At least one missed pill | 5 | 2 | 40% |
+
+The results show a difference of 15 percentage points between the two groups.
+
+I also examined the relationship according to the exact number of missed pills.
+
+| Missed Pills | Total Months | Very Light or Absent Bleeding | Percentage |
+|-------------:|-------------:|------------------------------:|-----------:|
+| 0 | 4 | 1 | 25.00% |
+| 1 | 2 | 0 | 0.00% |
+| 2 | 3 | 2 | 66.67% |
+
+Although the overall comparison is consistent with my initial hypothesis, the relationship does not increase steadily with the number of missed pills.
+
+Due to the limited number of observations, these results should be interpreted cautiously.
+
+---
+
+## Sensitivity Analysis
+
+Since my dataset contains a relatively small number of observations, I wanted to investigate how sensitive my findings were to individual months and assumptions made during preprocessing.
+
+### 1. Impact of Assumed Bleeding Intensity
+
+I repeated the comparison by including the five months in which bleeding intensity was assumed to be normal.
+
+| Dataset | No Missed Pills | At Least One Missed Pill | Difference |
+|---------|----------------:|-------------------------:|-----------:|
+| Reported observations only | 25.00% | 40.00% | 15.00 pp |
+| Including assumed values | 16.67% | 25.00% | 8.33 pp |
+
+The difference decreased from 15 to 8.33 percentage points when assumed values were included.
+
+This suggests that the magnitude of the observed relationship is sensitive to how uncertain observations are handled.
+
+### 2. Leave-One-Out Sensitivity Analysis
+
+![Sensitivity Analysis](figures/sensitivity.png)
+
+To evaluate the influence of individual observations, I repeated the analysis nine times, excluding one month at a time.
+
+The resulting differences ranged from 0 to 40 percentage points.
+
+- Excluding September 2025 reduced the difference to 0 percentage points.
+- Excluding March 2026 reduced the difference to 0 percentage points.
+- Excluding December 2025 increased the difference to 40 percentage points.
+
+The direction of the relationship did not reverse, but the difference disappeared in two of the nine comparisons.
+
+These findings highlight the importance of sample size and the influence of individual observations when interpreting personal health data.
