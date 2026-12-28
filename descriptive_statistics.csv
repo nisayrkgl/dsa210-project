@@ -1,0 +1,4 @@
+Measure,N,Mean,SD,Min,Q1,Median,Q3,Max
+Days between starts,12,36.75,15.09,20.0,27.75,33.0,39.5,72.0
+Bleeding duration (days),11,4.73,0.65,3.0,5.0,5.0,5.0,5.0
+Missed doses per month,14,0.79,0.8,0.0,0.0,1.0,1.0,2.0
