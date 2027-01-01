@@ -42,25 +42,27 @@ I organized my personal Google Sheets records into three tables. I used **months
 
 ## Flow intensity
 
-My original hypothesis was that very light or absent bleeding would be more common in months when I missed at least one dose. Of the 14 months of pill use, nine had directly reported flow ratings. I used these nine months for the main comparison.
+My original hypothesis was that very light or absent bleeding would be more common in months when I missed at least one dose.
 
-![Five of nine reported ratings were heavy](figures/flow.png)
+I confirmed that my flow was normal in August, October and November 2025 and May and August 2026. I corrected the source labels for these five months. All 14 months of pill use now have a reported rating. The second January episode still has an assumed rating, so I used the reported heavy flow for that month.
+
+![Six normal, five heavy, one very light and two absent ratings](figures/flow.png)
 
 | Missed doses | No bleeding | Very light | Normal | Heavy | Very light or absent |
 |---|---:|---:|---:|---:|---:|
-| 0 | 1 | 0 | 1 | 2 | 1/4 (25%) |
-| 1 | 0 | 0 | 0 | 2 | 0/2 (0%) |
+| 0 | 1 | 0 | 3 | 2 | 1/6 (16.7%) |
+| 1 | 0 | 0 | 3 | 2 | 0/5 (0%) |
 | 2 | 1 | 1 | 0 | 1 | 2/3 (66.7%) |
 
-**The combined rate was 40% with missed doses and 25% with none.** Both cases in the missed-dose group occurred when I missed two pills. In the two reported months with one missed dose, flow was heavy. The percentages did not rise steadily with dose count.
+Very light or absent bleeding occurred in **25% of months with missed doses and 16.7% of months with none**, a gap of 8.3 percentage points. Both cases in the missed-dose group occurred in months with two missed doses. No such cases occurred in the five months with one missed dose.
 
-![Comparison using reported ratings alone and including assumed ratings](figures/comparison.png)
+![Very light or absent bleeding by missed dose group](figures/comparison.png)
 
 ### Hypothesis test and sensitivity
 
-I used a one-sided Fisher’s exact test for the original directional hypothesis. The null model assumes equal probabilities of very light or absent bleeding. The comparison of 2/5 against 1/4 gave **p = 0.5952**. At the 5% threshold, the evidence was insufficient to reject equal probabilities. This test covers intensity only.
+I used a one-sided Fisher’s exact test for my original prediction of more frequent very light or absent bleeding with missed doses. Under the null model, the probability is equal in both groups. The comparison of 2/8 with 1/6 gave **p = 0.6154**. At the 5% threshold I could not reject the null hypothesis. The data cannot rule out an association.
 
-Including five assumed normal ratings reduced the difference from 15 to 8.3 percentage points (2/8 versus 1/6). I also repeated the main comparison nine times, leaving out one month each time. The gap ranged from 0 to 40 points. Omitting either September 2025 or March 2026 erased it.
+I repeated the comparison 14 times, leaving out one month at a time. The difference ranged from −2.4 to +25 percentage points. Excluding either September 2025 or March 2026 reversed the direction (1/7 versus 1/6). Excluding December 2025 gave the largest gap (2/8 versus 0/5).
 
 ![Change in the percentage-point gap when each month is omitted](figures/sensitivity.png)
 
