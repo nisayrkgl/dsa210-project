@@ -10,6 +10,14 @@ I tracked 13 bleeding episodes over 16 months. Two things stood out in my record
 
 [Data and methods](#data-and-methods) · [Intensity](#flow-intensity) · [Regularity](#bleeding-regularity) · [Conclusions](#conclusions-and-limitations) · [Python notebook](data_visualization.ipynb)
 
+## A Rhythm in Rings
+
+![Sixteen monthly rings showing bleeding days, flow ratings, missed doses and the two-month pill break](figures/rhythm.gif)
+
+The two turquoise rings fall within the longest gap between bleeding starts. Stars count missed doses by month. Each episode has one flow rating, so its colour carries across days, including when it crosses into another month.
+
+[View the still image](figures/rhythm.png) · [Recreate the animation](rhythm.py) with Python, Pillow and DejaVu fonts from the repository root.
+
 ## Data and methods
 
 I organized my personal Google Sheets records into three tables. I used **months** to compare flow intensity and **intervals between bleeding starts** to describe regularity.
