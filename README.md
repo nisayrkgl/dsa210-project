@@ -1,250 +1,85 @@
-# Menstrual Cycle and Oral Contraceptive Use
+# Oral contraceptive use and bleeding patterns
 
-I am a student at Sabancı University, and this is my DSA210 term project.
+**DSA210 · Sabancı University · August 2025 – November 2026**
 
-This project explores the relationship between oral contraceptive use and menstrual bleeding patterns using my personal records collected over a 16-month period, from August 2025 to November 2026. The main focus is on the relationship between missed contraceptive pills and menstrual flow intensity.
+## Research question
 
-## Contents
+**How did my bleeding patterns vary in intensity and regularity with missed pills and a break in oral contraceptive use?**
 
-- [Motivation](#motivation)
-- [Project Goal](#project-goal)
-- [Research Question](#research-question)
-- [Working Hypothesis](#working-hypothesis)
-- [Data Sources and Preprocessing](#data-sources-and-preprocessing)
-- [Exploratory Data Analysis](#exploratory-data-analysis)
-- [Sensitivity Analysis](#sensitivity-analysis)
+I tracked 13 bleeding episodes over 16 months. Two things stood out in my records. My flow sometimes changed even when I took every scheduled dose, and the longest gap between episodes spanned a break from the pill. I wanted to understand how much these observations could tell me about my own patterns.
 
----
+[Data and methods](#data-and-methods) · [Intensity](#flow-intensity) · [Regularity](#bleeding-regularity) · [Conclusions](#conclusions-and-limitations) · [Python notebook](data_visualization.ipynb)
 
-## Motivation
+## Data and methods
 
-While tracking my menstrual cycle, I noticed that both my bleeding intensity and my consistency in taking oral contraceptives varied from month to month. Some months, I experienced heavy bleeding, while in others, I experienced very light or no bleeding at all.
+I organized my personal Google Sheets records into three tables. I used **months** to compare flow intensity and **intervals between bleeding starts** to describe regularity.
 
-These observations made me curious about whether there was a relationship between missed contraceptive pills and changes in my menstrual bleeding patterns. I decided to use my personal records to investigate this relationship from a data science perspective.
+| Records | How I used them |
+|---|---|
+| [Pill use](data/pill_use.csv) | I counted missed doses in 14 months of use. June and July 2026 were months off the pill, so I left the dose counts blank. |
+| [Flow intensity](data/flow_intensity.csv) | I assigned episodes to their start month. January 2026 had two episodes, so I kept the reported rating over the assumed one and counted the month once. |
+| [Bleeding dates](data/periods.csv) | I measured days between consecutive starts. For duration I included both endpoints and excluded two uncertain end dates. |
 
-## Project Goal
+### Descriptive statistics
 
-The goal of this project is to investigate whether irregular oral contraceptive use is associated with changes in menstrual bleeding patterns.
+| Measure | Observations | Mean | Median | Standard deviation | Range |
+|---|---:|---:|---:|---:|---:|
+| Missed doses per month of use | 14 | 0.79 | 1 | 0.80 | 0–2 |
+| Days between bleeding starts | 12 | 36.75 | 33 | 15.09 | 20–72 |
+| Bleeding duration in days | 11 | 4.73 | 5 | 0.65 | 3–5 |
 
-More specifically, I aim to:
+[Full table with quartiles](descriptive_statistics.csv)
 
-- Examine the relationship between missed pills and bleeding intensity.
-- Explore variations in menstrual cycle length and period duration.
-- Compare bleeding patterns during months with and without oral contraceptive use.
-- Identify potential patterns in my personal menstrual health data.
+![Missed doses each month, with June and July marked off the pill](figures/missed.png)
 
-## Research Question
+## Flow intensity
 
-How does menstrual flow intensity vary with the number of missed oral contraceptive pills per month?
+My original hypothesis was that very light or absent bleeding would be more common in months when I missed at least one dose. Of the 14 months of pill use, nine had directly reported flow ratings. I used these nine months for the main comparison.
 
-## Working Hypothesis
+![Five of nine reported ratings were heavy](figures/flow.png)
 
-I hypothesize that very light or absent bleeding is more common during months when I miss at least one contraceptive pill compared to months when I do not miss any pills.
+| Missed doses | No bleeding | Very light | Normal | Heavy | Very light or absent |
+|---|---:|---:|---:|---:|---:|
+| 0 | 1 | 0 | 1 | 2 | 1/4 (25%) |
+| 1 | 0 | 0 | 0 | 2 | 0/2 (0%) |
+| 2 | 1 | 1 | 0 | 1 | 2/3 (66.7%) |
 
----
+**The combined rate was 40% with missed doses and 25% with none.** Both cases in the missed-dose group occurred when I missed two pills. In the two reported months with one missed dose, flow was heavy. The percentages did not rise steadily with dose count.
 
-## Data Sources and Preprocessing
+![Comparison using reported ratings alone and including assumed ratings](figures/comparison.png)
 
-The dataset used in this project consists entirely of my personal menstrual cycle and oral contraceptive usage records, covering the period between August 2025 and November 2026.
+### Hypothesis test and sensitivity
 
-The records were organized in Google Sheets and converted into three separate CSV files to make the data easier to process and analyze.
+I used a one-sided Fisher’s exact test for the original directional hypothesis. The null model assumes equal probabilities of very light or absent bleeding. The comparison of 2/5 against 1/4 gave **p = 0.5952**. At the 5% threshold, the evidence was insufficient to reject equal probabilities. This test covers intensity only.
 
-### 1. Menstrual Cycle Data
+Including five assumed normal ratings reduced the difference from 15 to 8.3 percentage points (2/8 versus 1/6). I also repeated the main comparison nine times, leaving out one month each time. The gap ranged from 0 to 40 points. Omitting either September 2025 or March 2026 erased it.
 
-[View periods.csv](data/periods.csv)
+![Change in the percentage-point gap when each month is omitted](figures/sensitivity.png)
 
-This dataset contains information about my menstrual periods, including:
+## Bleeding regularity
 
-- Period start date
-- Period end date
-- Period duration in days
-- Cycle length
-- Date confirmation status
+I used the spread of intervals between bleeding starts as a measure of regularity. I classified each interval using every calendar month it touched. Monthly records cannot establish the exact days I stopped or restarted the pill.
 
-Period duration was calculated by including both the start and end dates. Cycle length was calculated as the number of days between the starting dates of consecutive periods.
+| Monthly pill records across each interval | Intervals | Median | Range |
+|---|---:|---:|---:|
+| Use recorded in every month | 11 | 32 days | 20–60 days |
+| Spanned the break | 1 | 72 days | One observation |
+| Entirely within months off the pill | 0 | — | — |
 
-### 2. Bleeding Intensity Data
+![The longest interval ended on August 5, 2026](figures/intervals.png)
 
-[View flow_intensity.csv](data/flow_intensity.csv)
+**The 72-day gap ran from May 25 to August 5, 2026.** It includes time on either side of the break. I recorded no bleeding in both months off the pill and in 2 of 14 months of use. The two months off the pill belong to a single gap, so I cannot estimate how much intervals varied off the pill. A separate 60-day gap also occurred across months with recorded use.
 
-This dataset contains information about menstrual bleeding intensity, categorized as follows:
+Duration was more consistent than spacing. Nine of the 11 episodes with reported end dates lasted five days. Including the two estimated durations leaves the median at five days.
 
-| Category | Description |
-|----------|-------------|
-| None | No bleeding |
-| Very Light | Minimal bleeding |
-| Normal | Usual bleeding intensity |
-| Heavy | Heavier than usual bleeding |
+![Bleeding duration with uncertain end dates marked by orange diamonds](figures/duration.png)
 
-An additional column was included to distinguish directly reported bleeding intensity from assumed normal values.
+## Conclusions and limitations
 
-### 3. Oral Contraceptive Usage Data
+My records show a higher proportion of very light or absent bleeding in months with missed doses, but that difference was sensitive to individual months. The longest interval overlapped my only break from the pill. I cannot conclude that missing pills changed my flow or that taking the pill made bleeding more regular.
 
-[View pill_use.csv](data/pill_use.csv)
+All observations come from one person. Consecutive months may be related, which limits the interpretation of the exact test. Monthly counts also cannot show whether a missed dose came before a change in flow. For future tracking, I would record dose dates, pack start and stop dates, and daily flow ratings consistently.
 
-This dataset contains monthly information about my oral contraceptive use, including:
+## Reproducing the analysis
 
-- Whether oral contraceptives were used
-- Number of missed pills
-- Delays in restarting a pill pack
-
-Pill usage is represented as a binary variable, where 1 indicates contraceptive use and 0 indicates no contraceptive use.
-
-### Data Preprocessing
-
-The following preprocessing steps were applied:
-
-- Standardizing date formats across datasets.
-- Organizing the records in chronological order.
-- Calculating period durations and cycle lengths.
-- Distinguishing missing values from zero values.
-- Identifying approximate and unconfirmed dates.
-- Separating directly reported and assumed bleeding intensity values.
-- Organizing the data into three CSV files for further analysis.
-
----
-
-## Exploratory Data Analysis
-
-After organizing and preprocessing my personal records, I conducted an exploratory data analysis (EDA) to better understand the relationship between oral contraceptive use and menstrual bleeding patterns.
-
-The dataset covers 16 months, from August 2025 to November 2026, and includes 13 recorded bleeding episodes.
-
-The complete analysis and Python code can be found in the following notebook:
-
-[View Data Visualization and Analysis Notebook](data_visualization.ipynb)
-
-### 1. Descriptive Statistics
-
-Before investigating the relationship between missed pills and bleeding intensity, I calculated descriptive statistics to understand the general characteristics of my dataset.
-
-| Variable | Count | Mean | Std | Min | 25% | Median | 75% | Max |
-|----------|------:|-----:|----:|----:|----:|-------:|----:|----:|
-| Cycle Length (days) | 12 | 36.75 | 15.09 | 20 | 27.75 | 33 | 39.50 | 72 |
-| Period Duration (days) | 11 | 4.73 | 0.65 | 3 | 5 | 5 | 5 | 5 |
-| Missed Pills per Month | 14 | 0.79 | 0.80 | 0 | 0 | 1 | 1 | 2 |
-
-[View Descriptive Statistics](descriptive_statistics.csv)
-
-The average interval between consecutive bleeding episodes was 36.75 days, while the median was 33 days. The difference between these values can be explained by a few unusually long intervals.
-
-The average period duration was approximately 4.73 days. Two episodes with uncertain end dates were excluded from this calculation.
-
-During the 14 months in which I used oral contraceptives, I missed an average of 0.79 pills per month.
-
-### 2. Monthly Missed Pills
-
-![Monthly Missed Pills](figures/missed.png)
-
-Throughout the observation period, I missed a total of 11 contraceptive pills.
-
-- **6 months:** No missed pills.
-- **5 months:** One missed pill.
-- **3 months:** Two missed pills.
-
-June and July 2026 were excluded from this calculation because I did not use oral contraceptives during these months.
-
-### 3. Distribution of Bleeding Intensity
-
-![Bleeding Intensity Distribution](figures/flow.png)
-
-I examined the distribution of bleeding intensity during months in which I used oral contraceptives.
-
-| Bleeding Intensity | Frequency | Percentage |
-|-------------------|----------:|-----------:|
-| None | 2 | 22.22% |
-| Very Light | 1 | 11.11% |
-| Normal | 1 | 11.11% |
-| Heavy | 5 | 55.56% |
-
-Five months with assumed normal bleeding intensity were excluded from the primary analysis to avoid treating estimated values as directly reported observations.
-
-Heavy bleeding was the most frequently reported category among the remaining nine months.
-
-### 4. Menstrual Cycle Length Over Time
-
-![Cycle Length](figures/intervals.png)
-
-The intervals between consecutive bleeding episodes ranged from 20 to 72 days.
-
-- **Shortest interval:** 20 days
-- **Longest interval:** 72 days
-- **Average interval:** 36.75 days
-- **Median interval:** 33 days
-
-The longest interval occurred during a period that included two consecutive months without oral contraceptive use. This observation requires further investigation before drawing any conclusions about the relationship between contraceptive use and bleeding intervals.
-
-### 5. Period Duration Over Time
-
-![Period Duration](figures/duration.png)
-
-Period duration remained relatively consistent throughout the observation period, ranging from 3 to 5 days.
-
-Nine out of the eleven bleeding episodes with confirmed end dates lasted five days.
-
-Compared to the variation in bleeding intervals, period duration showed less variability.
-
-### 6. Missed Pills and Bleeding Intensity
-
-![Missed Pills and Bleeding Intensity](figures/comparison.png)
-
-To explore my working hypothesis, I divided the observations into two groups:
-
-- Months with no missed contraceptive pills.
-- Months with at least one missed contraceptive pill.
-
-I then compared the proportion of months with very light or absent bleeding between these two groups.
-
-| Group | Total Months | Very Light or Absent Bleeding | Percentage |
-|-------|-------------:|------------------------------:|-----------:|
-| No missed pills | 4 | 1 | 25% |
-| At least one missed pill | 5 | 2 | 40% |
-
-The results show a difference of 15 percentage points between the two groups.
-
-I also examined the relationship according to the exact number of missed pills.
-
-| Missed Pills | Total Months | Very Light or Absent Bleeding | Percentage |
-|-------------:|-------------:|------------------------------:|-----------:|
-| 0 | 4 | 1 | 25.00% |
-| 1 | 2 | 0 | 0.00% |
-| 2 | 3 | 2 | 66.67% |
-
-Although the overall comparison is consistent with my initial hypothesis, the relationship does not increase steadily with the number of missed pills.
-
-Due to the limited number of observations, these results should be interpreted cautiously.
-
----
-
-## Sensitivity Analysis
-
-Since my dataset contains a relatively small number of observations, I wanted to investigate how sensitive my findings were to individual months and assumptions made during preprocessing.
-
-### 1. Impact of Assumed Bleeding Intensity
-
-I repeated the comparison by including the five months in which bleeding intensity was assumed to be normal.
-
-| Dataset | No Missed Pills | At Least One Missed Pill | Difference |
-|---------|----------------:|-------------------------:|-----------:|
-| Reported observations only | 25.00% | 40.00% | 15.00 pp |
-| Including assumed values | 16.67% | 25.00% | 8.33 pp |
-
-The difference decreased from 15 to 8.33 percentage points when assumed values were included.
-
-This suggests that the magnitude of the observed relationship is sensitive to how uncertain observations are handled.
-
-### 2. Leave-One-Out Sensitivity Analysis
-
-![Sensitivity Analysis](figures/sensitivity.png)
-
-To evaluate the influence of individual observations, I repeated the analysis nine times, excluding one month at a time.
-
-The resulting differences ranged from 0 to 40 percentage points.
-
-- Excluding September 2025 reduced the difference to 0 percentage points.
-- Excluding March 2026 reduced the difference to 0 percentage points.
-- Excluding December 2025 increased the difference to 40 percentage points.
-
-The direction of the relationship did not reverse, but the difference disappeared in two of the nine comparisons.
-
-These findings highlight the importance of sample size and the influence of individual observations when interpreting personal health data.
+Open [data_visualization.ipynb](data_visualization.ipynb) for the calculations and six figures. Run the cells in order from the repository root with Python 3, pandas, Matplotlib and SciPy. The shorter [analysis.py](analysis.py) reproduces the original grouped flow comparison.
